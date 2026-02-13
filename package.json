@@ -1,0 +1,21 @@
+{
+  "name": "course-automation",
+  "version": "1.0.0",
+  "description": "Automated course enrollment, video watching, quiz solving, and certification upload",
+  "main": "src/index.js",
+  "scripts": {
+    "record": "node src/recorder.js",
+    "start": "node src/index.js",
+    "start:single": "node src/index.js --single",
+    "test": "node src/test-run.js"
+  },
+  "dependencies": {
+    "playwright": "^1.49.1",
+    "openai": "^4.77.0",
+    "@aws-sdk/client-s3": "^3.712.0",
+    "dotenv": "^16.4.7",
+    "winston": "^3.17.0",
+    "csv-parse": "^5.6.0",
+    "p-limit": "^3.1.0"
+  }
+}

@@ -1,0 +1,30 @@
+import { test, expect } from '@playwright/test';
+
+test('test', async ({ page }) => {
+  await page.goto('https://login.amd.com/app/amd_accountamdcom_1/exk559qg7f4aW4yim697/sso/saml?SAMLRequest=fVLLTsMwEPyVyPfWcWgMsZpKhQpRiUfVFpC4VK67KRaOHbwOj7%2FHTcvrACev1rMz6xkPUdamEeM2PNo5PLeAIXmrjUXRXZSk9VY4iRqFlTWgCEosxleXIuunovEuOOUMScaI4IN29sxZbGvwC%2FAvWsHt%2FLIkjyE0KCiVSrnWhr6sN33larpToNjQSFNpA7RxGCIISTKJa2grd4Tf48Zttf0alk1DY706kMYydleMwttTnhfP2%2BNqIO8H77rmxTFFdJ0aSaaTkqwY40yyE8VZwQaQpQMuQVYpr9ia8zUr8k1ewVEEI7YwtRikDSXJ0oz30qyXFkt2InIuGOunafZAknPnFXQWlqSSBoEks4M1p9putN3%2B7%2BN6D0JxsVzOerObxZIkd%2BCxe34EkNFwt73o9vE%2F8vmfVn6GQkZ%2FRRDPQ2tIf0js9RpxHTmnk5kzWr0nY2Pc65kHGaAkwbdA6Gg%2F9fv%2FjD4A&RelayState=https%3A%2F%2Faccount%2Eamd%2Ecom%2Fen%2Fmember%2Fai%2Ddev%2Dprogram%2Ehtml');
+  await page.getByRole('textbox', { name: 'E-mail Address' }).click();
+  await page.getByRole('textbox', { name: 'E-mail Address' }).fill('deepakkumar0uyu@gmail.com');
+  await page.getByRole('textbox', { name: 'Password' }).click();
+  await page.getByRole('textbox', { name: 'Password' }).fill('Chunk@1234');
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await page.getByRole('button', { name: 'Accept Cookies' }).click();
+  const page1Promise = page.waitForEvent('popup');
+  await page.getByRole('link', { name: 'View Courses ' }).click();
+  const page1 = await page1Promise;
+  await page1.getByRole('link', { name: 'Enter the AI Academy' }).click();
+  await page1.goto('https://learning.amd.com/?tkn=FA52E9F5-F712-493E-86AB-87AB96BC5884#center-panel:main-ui-ai-academy');
+  await page1.getByText('AI Developer', { exact: true }).click();
+  await page1.getByText('Learn More >').first().click();
+  await page1.getByRole('link', { name: 'AI Agents 101: Building AI' }).click();
+  const page2Promise = page1.waitForEvent('popup');
+  await page1.getByRole('link', { name: 'Building AI Agents with MCP' }).click();
+  const page2 = await page2Promise;
+  await page2.locator('#ScormContent').contentFrame().getByRole('button', { name: 'Resume' }).click();
+  await page2.locator('#ScormContent').contentFrame().getByRole('region', { name: 'playback controls' }).click();
+  await page2.locator('#ScormContent').contentFrame().getByText('Thank You locked Thank You').click();
+  await page1.locator('[id="checkbox|234289_complete"]').click();
+  await page1.getByRole('link', { name: 'Take Lesson Quiz' }).click();
+  await page1.locator('#ext-gen662').click();
+  await page1.getByText('PydanticAI').click();
+  await page1.getByText('Reactivate + Actuate').click();
+});

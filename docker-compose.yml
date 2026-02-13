@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  automation:
+    build: .
+    container_name: course-automation
+    env_file: .env
+    volumes:
+      - ./credentials.csv:/app/credentials.csv
+      - ./recordings:/app/recordings
+      - ./logs:/app/logs
+      - ./screenshots:/app/screenshots
+      - ./certificates:/app/certificates
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+        reservations:
+          memory: 2G
+    shm_size: '2gb'  # Required for Chromium
